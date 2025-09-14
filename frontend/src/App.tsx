@@ -42,12 +42,11 @@ function App() {
     await gateway.deleteCompletedTasks();
     setTasks(tasks.filter((t) => !t.completed));
   };
-
+  const canClearCompletedTasks = tasks.some((t) => t.completed);
   return (
     <div className="app">
       <header className="app-header">
         <h1>Task Manager</h1>
-        <p>Organize your tasks efficiently</p>
       </header>
 
       <main className="app-main">
@@ -59,14 +58,15 @@ function App() {
             {isAddingTask ? "Cancel" : "+ Add New Task"}
           </button>
 
-          {tasks.some((t) => t.completed) && (
+          {
             <button
               className="clear-completed-btn"
               onClick={deleteCompletedTasks}
+              disabled={!canClearCompletedTasks}
             >
               Clear Completed
             </button>
-          )}
+          }
         </div>
 
         {isAddingTask && (
